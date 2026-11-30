@@ -1,0 +1,13 @@
+# Merge into .pre-commit-config.yaml (pre-commit or prek): blocks a commit that raises any
+# ratchet count. Prereq: the scripts in .guardrails/scripts/ and a committed .guardrails.json and
+# .guardrails-baseline.json (see SKILL.md step 6). On Windows, change python3 to python.
+# No pre-commit? Use git-pre-commit.sh, next to this file.
+repos:
+  - repo: local
+    hooks:
+      - id: guardrails-ratchet
+        name: guardrails ratchet (violation counts may only go down)
+        entry: python3 .guardrails/scripts/violation_ratchet.py --config .guardrails.json
+        language: system
+        pass_filenames: false
+        always_run: true

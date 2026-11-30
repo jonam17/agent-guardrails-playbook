@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: elixir-phoenix-setup
+expected_outcome: |
+  Detects an unlisted stack and follows references/stacks/other.md: derives the plan from Elixir's own tools (Credo custom checks, the boundary library or separate apps for layers such as web code calling Repo directly, ExUnit, StreamData), marks which tool knowledge is verified and which is assumed, offers the language-agnostic ratchet as a fallback, and asks before adding dependencies, hooks or CI.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+*.zip
+.DS_Store
+# Outputs the scripts write when run against this repo itself
+GUARDRAILS_AUDIT.md

@@ -1,0 +1,13 @@
+# Merge into pyproject.toml. Adapt module names.
+[tool.ruff.lint]
+select = ["E", "F", "TID", "ASYNC", "BLE", "S"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"time.sleep".msg = "Blocking sleep is banned: it hides timing bugs. Use the scheduler in app/platform or fix the ordering at the root cause."
+"requests".msg = "Use the shared http_client module (timeouts, retries, tracing). Do not import requests directly."
+
+[tool.mypy]
+strict = true

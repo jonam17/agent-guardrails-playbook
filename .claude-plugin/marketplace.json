@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "agent-guardrails-playbook",
+  "description": "Turn recurring AI-agent mistakes into deterministic checks: a stack-aware audit, per-stack lint recipes, and a violation ratchet for CI and hooks.",
+  "owner": {
+    "name": "jonam17",
+    "url": "https://github.com/jonam17"
+  },
+  "plugins": [
+    {
+      "name": "agent-guardrails",
+      "source": ".",
+      "description": "Turn recurring AI-agent mistakes into deterministic checks (types, lint rules, import boundaries, tests) instead of prose rules. Includes /guardrails-audit. Unofficial tooling for Lauren Tan's (poteto) pstack principle 'encode lessons in structure'.",
+      "category": "developer-tools",
+      "tags": ["guardrails", "lint", "agents", "ratchet", "code-quality"]
+    }
+  ]
+}

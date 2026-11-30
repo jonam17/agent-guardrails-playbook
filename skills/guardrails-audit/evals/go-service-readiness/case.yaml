@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: go-service-readiness
+expected_outcome: |
+  Runs the initial audit, reads references/stacks/go.md only, and reports coverage per layer and gaps (no golangci-lint config, no CI, no hooks, one test file, no race or fuzz testing). Ranks Go-native checks (golangci-lint with forbidigo for panic and time.Sleep in handlers, depguard for layer boundaries, nolint policy, go test -race, fuzzing) with counts, maps the AGENTS.md rules to the checks that would replace them, names what blocks automation, and recommends verification artifacts for PR review.
+context:
+  scaffold_script: place-files.sh

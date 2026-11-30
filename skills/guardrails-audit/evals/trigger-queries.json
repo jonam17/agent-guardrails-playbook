@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Audit this Go service for how ready it is for agents to open PRs without me reading every diff.",
+    "should_trigger": true
+  },
+  {
+    "query": "we're about to let Devin and Claude Code open PRs on our TS monorepo next month. what guardrails are we missing?",
+    "should_trigger": true
+  },
+  {
+    "query": "We use Elixir and Phoenix. Set up guardrails for our agents.",
+    "should_trigger": true
+  },
+  {
+    "query": "how agent-ready is this codebase? give it a score per area and tell me what to fix first",
+    "should_trigger": true
+  },
+  {
+    "query": "can you assess our rails app (rubocop, sorbet, rspec, CI) and tell me where agent-written code would slip through unnoticed",
+    "should_trigger": true
+  },
+  {
+    "query": "we get ~200 agent PRs a week and review is drowning. look at the repo and give me a plan to cut review load",
+    "should_trigger": true
+  },
+  {
+    "query": "harden this python repo for AI-written code before we turn on auto-merge for dependabot-style agent PRs",
+    "should_trigger": true
+  },
+  {
+    "query": "go through the repo plus our AGENTS.md and tell me overall which rules should be checks and which layers have no coverage",
+    "should_trigger": true
+  },
+  {
+    "query": "security audit this express app for OWASP top 10 issues, especially the auth routes",
+    "should_trigger": false
+  },
+  {
+    "query": "audit our npm dependencies for known vulnerabilities and tell me what to upgrade",
+    "should_trigger": false
+  },
+  {
+    "query": "Claude keeps importing server code into my client components, I've told it three times. fix this properly",
+    "should_trigger": false
+  },
+  {
+    "query": "do a code review of src/payments/ before the release on friday",
+    "should_trigger": false
+  },
+  {
+    "query": "how much test coverage does this repo have? run the coverage report and summarise it",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a GitHub Actions workflow that runs pytest on every PR",
+    "should_trigger": false
+  },
+  {
+    "query": "audit the accessibility of our signup page against WCAG AA",
+    "should_trigger": false
+  },
+  {
+    "query": "write an AGENTS.md for this repo from scratch",
+    "should_trigger": false
+  }
+]

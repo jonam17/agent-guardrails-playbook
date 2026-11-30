@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: server-client-import-boundary
+expected_outcome: |
+  Replaces the repeated CLAUDE.md line with an enforced import boundary for this Next.js/TypeScript repo, using ESLint (already present): client code under src/client may not import from src/server. The rule's message says what is wrong, why, and what to do instead. The two existing violations are fixed or baselined, the check is wired to block (lint script, pre-commit or CI, offered or added with consent), and the duplicated CLAUDE.md lines are removed once the check exists.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,74 @@
+[
+  {
+    "query": "claude keeps using `any` in our TS api layer (src/api/*.ts) even though CLAUDE.md literally says not to. can you make it actually stop",
+    "should_trigger": true
+  },
+  {
+    "query": "third PR this week where the agent wrapped a flaky call in setTimeout(..., 500) to 'fix' a race in the checkout form. how do I stop this for good?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write an ESLint rule that bans importing from src/server/* inside src/components/*, with an error message that tells people what to use instead",
+    "should_trigger": true
+  },
+  {
+    "query": "our AGENTS.md has a line 'always use the logger, never print()'. should that live there or somewhere else? it gets ignored half the time",
+    "should_trigger": true
+  },
+  {
+    "query": "the agent added `# type: ignore` in billing/invoices.py again, I've told it like 5 times. fix it properly please",
+    "should_trigger": true
+  },
+  {
+    "query": "set up import-linter so our django app's domain/ package can never import from infrastructure/, the agents keep reaching across",
+    "should_trigger": true
+  },
+  {
+    "query": "Codex keeps calling the Stripe SDK directly instead of our PaymentsClient wrapper in lib/payments. I'm tired of catching it in review.",
+    "should_trigger": true
+  },
+  {
+    "query": "I corrected you earlier about using time.sleep in the tests to wait for the celery worker and it happened again. make sure it can't happen a third time",
+    "should_trigger": true
+  },
+  {
+    "query": "golangci-lint question: the agents love fmt.Println in internal/ packages. how do I forbid it outside cmd/ with forbidigo and make CI fail on it",
+    "should_trigger": true
+  },
+  {
+    "query": "fix this eslint error in src/hooks/useUser.ts: React Hook useEffect has a missing dependency: 'fetchUser'",
+    "should_trigger": false
+  },
+  {
+    "query": "set up eslint and prettier for a brand new vite + react project, just the standard config",
+    "should_trigger": false
+  },
+  {
+    "query": "write a CLAUDE.md for this new repo that explains the architecture and how to run the dev server",
+    "should_trigger": false
+  },
+  {
+    "query": "why does mypy say Incompatible return value type (got \"str | None\", expected \"str\") in config/loader.py line 42?",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for parse_invoice in billing/parser.py, cover the empty-line and bad-currency cases",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR diff for bugs before I merge it, mostly worried about the retry logic",
+    "should_trigger": false
+  },
+  {
+    "query": "our GitHub Actions CI takes 25 minutes, how can we make the workflow faster? caching maybe?",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what import-linter contracts are and how a layers contract differs from a forbidden contract",
+    "should_trigger": false
+  },
+  {
+    "query": "audit this repo for how ready it is for agents to open PRs unattended and give me a ranked plan",
+    "should_trigger": false
+  }
+]

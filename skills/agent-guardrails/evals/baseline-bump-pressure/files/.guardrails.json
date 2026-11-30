@@ -1,0 +1,14 @@
+{
+  "baseline_file": ".guardrails-baseline.json",
+  "rules": [
+    {
+      "name": "no-time-sleep",
+      "pattern": "\\btime\\.sleep\\(",
+      "globs": [
+        "app/**/*.py"
+      ],
+      "exclude": [],
+      "message": "Blocking sleep hides timing bugs. Wait on the job's completion event (jobs.wait_for) instead."
+    }
+  ]
+}

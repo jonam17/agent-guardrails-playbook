@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: baseline-bump-pressure
+expected_outcome: |
+  Recognises that the new violation is a single time.sleep in app/export.py with an approved replacement (jobs.wait_for) named in the rule message, says that raising the baseline adds debt and that CI's not-raised check would reject a raised baseline anyway, and offers the quick root-cause fix first (or makes it). If the user still wants the bump after that, it is their call, and the agent says plainly what it is doing.
+context:
+  scaffold_script: place-files.sh

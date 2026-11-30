@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.guardrails/scripts/ratchet_hook.py\"",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install "ruff==0.16.*"
+      - name: Ruff (pyflakes, bugbear, no syntax newer than Python 3.10)
+        run: ruff check --output-format=github .
+      - name: Lint workflows, including the shipped template
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color .github/workflows/ci.yml .github/workflows/release.yml skills/agent-guardrails/assets/templates/guardrails.yml
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          - { os: macos-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.10" }
+          - { os: windows-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and end-to-end tests (stdlib unittest, no installs)
+        run: python -m unittest discover -s tests -v
+
+  validate-skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Skill frontmatter, file references, stack refs, evals, attribution, version
+        run: python tests/validate_skill.py
+      - name: Release notes exist for VERSION
+        run: python tools/release_notes.py "$(cat VERSION)" > /dev/null
+      - name: Build the skill zips (one per skill)
+        run: python tools/build_skill_zip.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skill-zips
+          path: dist/*.zip
+          if-no-files-found: error
+
+  # Runs the steps of skills/agent-guardrails/assets/templates/guardrails.yml against this repo's own .guardrails.json, so the
+  # template is exercised on a real GitHub PR (including the base-branch baseline comparison).
+  # Keep these steps in sync with the template; tests/test_workflow_template.py checks the commands.
+  dogfood-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the scripts where the template expects them
+        run: mkdir -p .guardrails && cp -r skills/agent-guardrails/scripts .guardrails/scripts
+
+      - name: Stack and coverage report
+        run: python .guardrails/scripts/detect_stack.py . >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Violation ratchet (counts may only go down)
+        run: python .guardrails/scripts/violation_ratchet.py --config .guardrails.json
+
+      - name: Claude Code hook passes on this tree (same script the claude-hooks.json template runs)
+        run: echo '{"hook_event_name":"Stop","stop_hook_active":false}' | CLAUDE_PROJECT_DIR="$PWD" python .guardrails/scripts/ratchet_hook.py
+
+      - name: Burn-down report (informational)
+        run: python .guardrails/scripts/violation_ratchet.py --config .guardrails.json --next >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Baseline must not be raised by this PR
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git show "origin/${BASE_REF}:.guardrails-baseline.json" > /tmp/base-baseline.json 2>/dev/null || echo '{}' > /tmp/base-baseline.json
+          python .guardrails/scripts/violation_ratchet.py --config .guardrails.json --not-raised-vs /tmp/base-baseline.json

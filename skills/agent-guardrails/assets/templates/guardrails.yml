@@ -1,0 +1,41 @@
+# Copy to .github/workflows/guardrails.yml
+# Prereqs: copy skills/agent-guardrails/scripts/ to .guardrails/scripts/ and commit
+# .guardrails.json (rules) + .guardrails-baseline.json (counts). Generate both with:
+#   python .guardrails/scripts/initial_audit.py . --write-config
+#   python .guardrails/scripts/violation_ratchet.py --config .guardrails.json --update
+# Tip: add .guardrails-baseline.json and .guardrails.json to CODEOWNERS so changes get a human look.
+# Actions are pinned to commit SHAs; let Dependabot (package-ecosystem: github-actions) bump them.
+name: guardrails
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ratchet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Stack and coverage report
+        run: python .guardrails/scripts/detect_stack.py . >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Violation ratchet (counts may only go down)
+        run: python .guardrails/scripts/violation_ratchet.py --config .guardrails.json
+
+      - name: Baseline must not be raised by this PR
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git show "origin/${BASE_REF}:.guardrails-baseline.json" > /tmp/base-baseline.json 2>/dev/null || echo '{}' > /tmp/base-baseline.json
+          python .guardrails/scripts/violation_ratchet.py --config .guardrails.json --not-raised-vs /tmp/base-baseline.json

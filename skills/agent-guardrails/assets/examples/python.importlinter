@@ -1,0 +1,17 @@
+# Save as .importlinter at the repo root; run `lint-imports` in CI.
+[importlinter]
+root_package = myapp
+
+[importlinter:contract:layers]
+name = Layered architecture
+type = layers
+layers =
+    myapp.api
+    myapp.services
+    myapp.domain
+
+[importlinter:contract:domain-pure]
+name = Domain must not import infrastructure
+type = forbidden
+source_modules = myapp.domain
+forbidden_modules = myapp.infra

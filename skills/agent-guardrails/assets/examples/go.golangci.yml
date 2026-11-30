@@ -1,0 +1,16 @@
+# golangci-lint v2 config. Adapt module path and rules.
+version: "2"
+linters:
+  enable: [depguard, forbidigo, errcheck]
+  settings:
+    depguard:
+      rules:
+        domain-no-infra:
+          files: ["**/internal/domain/**"]
+          deny:
+            - pkg: "example.com/myapp/internal/infra"
+              desc: "Domain must not import infrastructure. Define an interface in domain and implement it in infra."
+    forbidigo:
+      forbid:
+        - pattern: '^time\.Sleep$'
+          msg: "time.Sleep is banned: fix the synchronization at the root cause or use the injected clock."

@@ -1,0 +1,14 @@
+{
+  "name": "agent-guardrails",
+  "displayName": "Agent Guardrails",
+  "version": "0.1.0",
+  "description": "Turn recurring AI-agent mistakes into deterministic checks (types, lint rules, import boundaries, tests) instead of prose rules, in any stack.",
+  "author": {
+    "name": "jonam17",
+    "url": "https://github.com/jonam17"
+  },
+  "homepage": "https://github.com/jonam17/agent-guardrails-playbook",
+  "repository": "https://github.com/jonam17/agent-guardrails-playbook",
+  "license": "MIT",
+  "keywords": ["guardrails", "lint", "import-boundaries", "ratchet", "agents", "pstack"]
+}

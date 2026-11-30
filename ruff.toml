@@ -1,0 +1,10 @@
+# Lint config for this repo's own scripts and tests.
+target-version = "py310"
+line-length = 140
+extend-exclude = ["skills/*/evals/*/files"]
+
+[lint]
+# E/F: pyflakes + pycodestyle errors; B: bugbear; UP: flags syntax newer than target-version.
+select = ["E", "F", "B", "UP"]
+# The scripts favour compact one-line statements; keep the style, catch the bugs.
+ignore = ["E401", "E501", "E701", "E702", "E731", "E741", "UP015"]

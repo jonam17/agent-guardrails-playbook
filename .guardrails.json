@@ -1,0 +1,26 @@
+{
+  "baseline_file": ".guardrails-baseline.json",
+  "rules": [
+    {
+      "name": "no-broad-except",
+      "pattern": "\\bexcept\\s*(:|\\(?\\s*(Exception|BaseException)\\b)",
+      "globs": [
+        "skills/agent-guardrails/scripts/*.py",
+        "tools/*.py"
+      ],
+      "exclude": [],
+      "message": "Catch the specific exceptions you expect (OSError, ValueError, subprocess.TimeoutExpired). A broad except hides real failures in a tool people run in CI."
+    },
+    {
+      "name": "no-lint-suppressions",
+      "pattern": "#\\s*(noqa|type:\\s*ignore|pylint:\\s*disable)",
+      "globs": [
+        "skills/agent-guardrails/scripts/*.py",
+        "tools/*.py",
+        "tests/*.py"
+      ],
+      "exclude": [],
+      "message": "Do not suppress ruff. Fix the code, or change ruff.toml in a reviewed PR if the rule itself is wrong."
+    }
+  ]
+}

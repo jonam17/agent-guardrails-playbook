@@ -1,0 +1,5 @@
+# Code owners: changes to the guardrail config and CI need review by the maintainer.
+# Baseline and rule changes always get a human look (see skills/agent-guardrails/assets/templates/guardrails.yml).
+/.guardrails.json          @jonam17
+/.guardrails-baseline.json @jonam17
+/.github/                  @jonam17
