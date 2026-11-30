@@ -75,6 +75,27 @@ class ReleaseToolsTest(unittest.TestCase):
                 with open(a[name], "rb") as f1, open(b[name], "rb") as f2:
                     self.assertEqual(f1.read(), f2.read(), f"{name} is not reproducible")
 
+    def test_crlf_checkout_builds_the_same_text(self):
+        """Windows checks files out with CRLF; the zip must still hold LF text and parse the frontmatter."""
+        sys.path.insert(0, TOOLS)
+        try:
+            import build_skill_zip as b
+        finally:
+            sys.path.remove(TOOLS)
+        with tempfile.TemporaryDirectory() as d:
+            text, blob = os.path.join(d, "SKILL.md"), os.path.join(d, "x.bin")
+            with open(text, "wb") as f:
+                f.write(b"---\r\nname: x\r\ndisable-model-invocation: true\r\n---\r\nbody\r\n")
+            with open(blob, "wb") as f:
+                f.write(b"\x00\r\n\x01")
+            self.assertEqual(b.read(text), b"---\nname: x\ndisable-model-invocation: true\n---\nbody\n")
+            self.assertEqual(b.read(blob), b"\x00\r\n\x01")
+            self.assertEqual(b.portable_skill_md(b.read(text).decode()), "---\nname: x\n---\nbody\n")
+
+    def test_gitattributes_pins_lf(self):
+        with open(os.path.join(REPO, ".gitattributes"), encoding="utf-8") as f:
+            self.assertIn("eol=lf", f.read())
+
     def test_release_notes_for_current_version(self):
         with open(os.path.join(REPO, "VERSION"), encoding="utf-8") as f:
             v = f.read().strip()

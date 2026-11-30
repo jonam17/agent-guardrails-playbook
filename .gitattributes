@@ -1,0 +1,5 @@
+# Keep LF everywhere, including Windows checkouts: shell scripts, YAML and SKILL.md
+# frontmatter are line-ending sensitive, and the zip build must be reproducible.
+* text=auto eol=lf
+*.sh text eol=lf
+*.zip binary

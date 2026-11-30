@@ -53,8 +53,10 @@ def entry(arc, data, executable):
 
 
 def read(path):
+    """Bytes of a file; text files get LF endings so a CRLF checkout builds the same zip."""
     with open(path, "rb") as f:
-        return f.read()
+        data = f.read()
+    return data if b"\0" in data else data.replace(b"\r\n", b"\n")
 
 
 def build(skill, version, out_dir):
